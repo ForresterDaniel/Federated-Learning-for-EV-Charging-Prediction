@@ -1,0 +1,69 @@
+{
+  "mae": 4.204528331756592,
+  "rmse": 11.383968353271484,
+  "mape_nonzero": 125.81796264648438,
+  "model": "tcn_regressor",
+  "device": "cuda",
+  "train_rows": 2083100,
+  "val_rows": 297600,
+  "test_rows": 595100,
+  "train_sequences": 400000,
+  "val_sequences": 70300,
+  "test_sequences": 144600,
+  "train_end": "2025-02-21 23:00:00",
+  "test_start": "2025-06-25 23:00:00",
+  "features": [
+    "energy_kwh",
+    "lag_1h",
+    "lag_24h",
+    "lag_168h",
+    "rolling_24h_mean",
+    "rolling_168h_mean",
+    "rolling_24h_max",
+    "rolling_168h_max",
+    "trend_1h_vs_24h",
+    "hour_sin",
+    "hour_cos",
+    "dow_sin",
+    "dow_cos",
+    "month_sin",
+    "month_cos"
+  ],
+  "feature_count": 15,
+  "window": 168,
+  "train_stride": 4,
+  "eval_stride": 4,
+  "max_train_sequences": 400000,
+  "channels": 32,
+  "levels": 5,
+  "dropout": 0.1,
+  "loss": "smoothl1",
+  "target_transform": "log1p",
+  "epochs": 6,
+  "best_epoch": 1,
+  "best_val_mae": 4.95028018951416,
+  "seed": 42,
+  "history": [
+    {
+      "epoch": 1,
+      "train_loss": 0.5759597849053191,
+      "val_mae": 4.95028018951416,
+      "val_rmse": 12.33212947845459,
+      "val_mape_nonzero": 156.9036865234375
+    },
+    {
+      "epoch": 2,
+      "train_loss": 0.5494003154127799,
+      "val_mae": 4.957253932952881,
+      "val_rmse": 12.222229957580566,
+      "val_mape_nonzero": 171.09481811523438
+    },
+    {
+      "epoch": 3,
+      "train_loss": 0.5439178592256267,
+      "val_mae": 4.97307825088501,
+      "val_rmse": 12.201623916625977,
+      "val_mape_nonzero": 172.592529296875
+    }
+  ]
+}

@@ -1,0 +1,99 @@
+{
+  "mae": 4.134608268737793,
+  "rmse": 11.635415077209473,
+  "mape_nonzero": 104.318603515625,
+  "model": "fedavg_mlp",
+  "device": "cuda",
+  "clients": 100,
+  "client_split": "non_iid",
+  "train_rows": 2083100,
+  "val_rows": 297600,
+  "test_rows": 595100,
+  "train_end": "2025-02-21 23:00:00",
+  "test_start": "2025-06-25 23:00:00",
+  "rounds": 10,
+  "best_round": 1,
+  "best_val_mae": 4.861085891723633,
+  "local_epochs": 1,
+  "communication_mb": 25.096,
+  "target_transform": "log1p",
+  "seed": 42,
+  "loss": "smoothl1",
+  "client_stats": true,
+  "feature_count": 15,
+  "proximal_mu": 0.1,
+  "history": [
+    {
+      "round": 1,
+      "communication_mb": 2.5096,
+      "val_mae": 4.861085891723633,
+      "val_rmse": 12.661299705505371,
+      "val_mape_nonzero": 108.63978576660156
+    },
+    {
+      "round": 2,
+      "communication_mb": 5.0192,
+      "val_mae": 4.923984527587891,
+      "val_rmse": 12.60835075378418,
+      "val_mape_nonzero": 117.55303192138672
+    },
+    {
+      "round": 3,
+      "communication_mb": 7.5288,
+      "val_mae": 4.963151931762695,
+      "val_rmse": 12.554726600646973,
+      "val_mape_nonzero": 126.15277862548828
+    },
+    {
+      "round": 4,
+      "communication_mb": 10.0384,
+      "val_mae": 4.982006072998047,
+      "val_rmse": 12.50045394897461,
+      "val_mape_nonzero": 134.1187286376953
+    },
+    {
+      "round": 5,
+      "communication_mb": 12.548,
+      "val_mae": 4.98833703994751,
+      "val_rmse": 12.445436477661133,
+      "val_mape_nonzero": 141.56619262695312
+    },
+    {
+      "round": 6,
+      "communication_mb": 15.0576,
+      "val_mae": 4.988974571228027,
+      "val_rmse": 12.39303207397461,
+      "val_mape_nonzero": 148.05877685546875
+    },
+    {
+      "round": 7,
+      "communication_mb": 17.5672,
+      "val_mae": 4.989421844482422,
+      "val_rmse": 12.346170425415039,
+      "val_mape_nonzero": 153.30894470214844
+    },
+    {
+      "round": 8,
+      "communication_mb": 20.0768,
+      "val_mae": 4.985389709472656,
+      "val_rmse": 12.310057640075684,
+      "val_mape_nonzero": 156.65040588378906
+    },
+    {
+      "round": 9,
+      "communication_mb": 22.5864,
+      "val_mae": 4.980225086212158,
+      "val_rmse": 12.279708862304688,
+      "val_mape_nonzero": 159.00717163085938
+    },
+    {
+      "round": 10,
+      "communication_mb": 25.096,
+      "val_mae": 4.972442626953125,
+      "val_rmse": 12.256304740905762,
+      "val_mape_nonzero": 160.30557250976562
+    }
+  ],
+  "selected_communication_mb": 2.5096,
+  "model_output": "models\\fedprox_top100_mu01.pt"
+}

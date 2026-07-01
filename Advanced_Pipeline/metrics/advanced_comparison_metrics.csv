@@ -1,0 +1,13 @@
+pipeline,model,metric,value,rating
+Advanced TCN,TCN Regressor,mae,4.07022762298584,Very Good
+Advanced TCN,TCN Regressor,rmse,11.083949089050293,Mid
+Advanced TCN,TCN Regressor,mape_nonzero,132.73973083496094,Poor-to-Mid
+Lightweight,Centralized MLP,mae,4.0869340896606445,Very Good
+Lightweight,Centralized MLP,rmse,11.052274703979492,Mid
+Lightweight,Centralized MLP,mape_nonzero,152.4504852294922,Poor-to-Mid
+Advanced TCN,FedAvg TCN,mae,4.686791896820068,Good
+Advanced TCN,FedAvg TCN,rmse,11.950912475585938,Mid
+Advanced TCN,FedAvg TCN,mape_nonzero,153.19512939453125,Poor-to-Mid
+Lightweight,FedAvg MLP,mae,4.144530773162842,Good-to-Very Good
+Lightweight,FedAvg MLP,rmse,11.631583213806152,Mid
+Lightweight,FedAvg MLP,mape_nonzero,104.67338562011719,Mid

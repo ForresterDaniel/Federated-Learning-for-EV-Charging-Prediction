@@ -1,0 +1,20 @@
+metric,model,rating,section,value
+mae,Centralized MLP,Good-to-Very Good,Demand Forecasting,4.0869340896606445
+rmse,Centralized MLP,Mid,Demand Forecasting,11.052274703979492
+mape_nonzero,Centralized MLP,Poor-to-Mid,Demand Forecasting,152.4504852294922
+mae,FedAvg MLP,Good-to-Very Good,Demand Forecasting,4.144530773162842
+rmse,FedAvg MLP,Mid,Demand Forecasting,11.631583213806152
+mape_nonzero,FedAvg MLP,Mid,Demand Forecasting,104.67338562011719
+selected_communication_mb,FedAvg MLP,Very Good,Demand Forecasting,2.5096
+full_exploration_communication_mb,FedAvg MLP,Very Good,Demand Forecasting,25.096
+roc_auc,Centralized Peak MLP,Good,Peak-Risk Classification,0.8372895563339623
+pr_auc,Centralized Peak MLP,Mid,Peak-Risk Classification,0.2096904458985031
+selected_precision,Centralized Peak MLP,Poor-to-Mid,Peak-Risk Classification,0.20527628694534733
+selected_recall,Centralized Peak MLP,Mid,Peak-Risk Classification,0.43694288012872085
+selected_f1,Centralized Peak MLP,Mid,Peak-Risk Classification,0.2793252417198107
+roc_auc,FedAvg Peak MLP,Good,Peak-Risk Classification,0.8043512813656213
+pr_auc,FedAvg Peak MLP,Poor-to-Mid,Peak-Risk Classification,0.16854743291875662
+selected_precision,FedAvg Peak MLP,Poor-to-Mid,Peak-Risk Classification,0.1676749802721251
+selected_recall,FedAvg Peak MLP,Mid,Peak-Risk Classification,0.4512952534191472
+selected_f1,FedAvg Peak MLP,Poor-to-Mid,Peak-Risk Classification,0.24450585373933206
+communication_mb,FedAvg Peak MLP,Very Good,Peak-Risk Classification,28.168

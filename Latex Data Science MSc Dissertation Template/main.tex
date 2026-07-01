@@ -1,0 +1,153 @@
+\documentclass[acmsmall, nonacm]{acmart}
+
+\usepackage[utf8]{inputenc} % allow utf-8 input
+\usepackage[T1]{fontenc}    % use 8-bit T1 fonts
+\usepackage{hyperref}       % hyperlinks
+\usepackage{url}            % simple URL typesetting
+\usepackage{booktabs}       % professional-quality tables
+\usepackage{amsfonts}       % blackboard math symbols
+\usepackage{nicefrac}       % compact symbols for 1/2, etc.
+\usepackage{microtype}      % microtypography
+\usepackage{lipsum}		% Can be removed after putting your text content
+\usepackage{graphicx}
+\usepackage{natbib}
+\usepackage{doi}
+\usepackage{tikz}
+\usepackage{fontspec}
+
+\begin{document}
+
+\include{title-page}
+
+
+%%
+%% The "title" command has an optional parameter,
+%% allowing the author to define a "short title" to be used in page headers.
+\title{Project Title}
+
+%%
+%% Replace with your own name and the name of your supervisor. If you have more than one supervisor, they should be added as well.
+% Use a authornote to provide further information about the author (e.g. webpage, alternative contact details). Bear in mind that this document may be read years after you complete your project, and the reader may wish to contact you (your university email address may no longer be valid).
+\author{Student Name}
+% \authornote{}
+\affiliation{%
+  \institution{School of Computing, Newcastle University}
+}
+
+\author{Supervisor Name}
+\affiliation{%
+  \institution{School of Computing, Newcastle University}
+}
+
+%%
+%% The abstract is a short summary of the work to be presented in the
+%% article.
+\begin{abstract}
+  A clear and well-documented \LaTeX\ document is presented as an
+  article formatted for publication by ACM in a conference proceedings
+  or journal publication. Based on the ``acmart'' document class, this
+  article presents and explains many of the common variations, as well
+  as many of the formatting elements an author may use in the
+  preparation of the documentation of their work.
+\end{abstract}
+
+%%
+%% This command processes the author and affiliation and title
+%% information and builds the first part of the formatted document.
+\maketitle
+
+
+\section{Introduction}
+\lipsum[2]
+\lipsum[3]
+
+
+\section{Related work}
+\label{sec:related_work}
+
+\lipsum[4]
+
+\lipsum[5]
+
+\lipsum[6]
+
+\section{Methodology}
+
+\lipsum[7] See Section \ref{sec:related_work}.
+
+\subsection{Headings: second level}
+
+\lipsum[8]
+\begin{equation}
+	\xi _{ij}(t)=P(x_{t}=i,x_{t+1}=j|y,v,w;\theta)= {\frac {\alpha _{i}(t)a^{w_t}_{ij}\beta _{j}(t+1)b^{v_{t+1}}_{j}(y_{t+1})}{\sum _{i=1}^{N} \sum _{j=1}^{N} \alpha _{i}(t)a^{w_t}_{ij}\beta _{j}(t+1)b^{v_{t+1}}_{j}(y_{t+1})}}
+\end{equation}
+
+\subsubsection{Headings: third level}
+
+\lipsum[9]
+
+% Examples of citations, figures, tables and lists.
+
+Here is an example usage of citation \cite{kour2014real, hadash2018estimate}. Here is an example on how to cite a figure (See Figure~\ref{fig:image1}). And here how you add a figure. Note that the figure may not appear exactly where you place it but in the nearest available space.
+
+\begin{figure}
+	\centering
+	\includegraphics[width=0.5\textwidth]{img/image.jpg}
+	\caption{Sample figure caption.}
+	\label{fig:image1}
+\end{figure}
+
+\lipsum[10]\lipsum[11]
+
+Here is how you add a footnote\footnote{Sample of a footnote.} and a table (See Table~\ref{tab:table}).
+
+\begin{table}
+	\centering
+	\begin{tabular}{|l|l|l|}
+		\hline
+		Name     & Description     & Size ($\mu$m) \\
+		\hline
+		Dendrite & Input terminal  & $\sim$100     \\
+		Axon     & Output terminal & $\sim$10      \\
+		Soma     & Cell body       & up to $10^6$  \\
+		\hline
+	\end{tabular}
+	\caption{Sample table title}
+	\label{tab:table}
+\end{table}
+
+And finally a list.
+
+\begin{itemize}
+	\item Lorem ipsum dolor sit amet
+	\item consectetur adipiscing elit.
+	\item Aliquam dignissim blandit est, in dictum tortor gravida eget. In ac rutrum magna.
+\end{itemize}
+
+\section{Results}
+
+\lipsum[12]
+
+\subsection{Discussion}
+
+\lipsum[13]
+
+\section{Conclusion}
+
+\lipsum[14]
+
+\begin{acks}
+% Add your aknowlegment here
+\end{acks}
+
+% These two lines generate the references section. All references cited in the document and added to the "references.bib" file will appear in the references section.
+\bibliographystyle{abbrv}
+\bibliography{references}
+
+%%
+%% If your work has an appendix, this is the place to put it.
+\appendix
+
+\section{Heuristics}
+
+\end{document}

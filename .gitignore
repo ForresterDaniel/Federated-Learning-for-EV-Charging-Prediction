@@ -1,0 +1,13 @@
+processed/
+tmp/
+models/
+outputs/
+Research_Results/
+*.csv
+*.pkl
+*.joblib
+*.pt
+*.pth
+*.h5
+__pycache__/
+*.pyc

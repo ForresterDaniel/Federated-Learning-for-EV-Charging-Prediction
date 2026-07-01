@@ -1,0 +1,93 @@
+{
+  "mae": 4.0869340896606445,
+  "rmse": 11.052274703979492,
+  "mape_nonzero": 152.4504852294922,
+  "model": "centralized_mlp",
+  "device": "cuda",
+  "train_rows": 2083100,
+  "val_rows": 297600,
+  "test_rows": 595100,
+  "train_end": "2025-02-21 23:00:00",
+  "test_start": "2025-06-25 23:00:00",
+  "epochs": 15,
+  "best_epoch": 6,
+  "best_val_mae": 4.8580217361450195,
+  "target_transform": "log1p",
+  "seed": 42,
+  "loss": "smoothl1",
+  "client_stats": true,
+  "feature_count": 15,
+  "history": [
+    {
+      "epoch": 1,
+      "train_loss": 0.5702065831317414,
+      "val_mae": 4.875986576080322,
+      "val_rmse": 12.072432518005371,
+      "val_mape_nonzero": 153.60931396484375
+    },
+    {
+      "epoch": 2,
+      "train_loss": 0.5458944155331444,
+      "val_mae": 4.864505290985107,
+      "val_rmse": 12.034002304077148,
+      "val_mape_nonzero": 150.45980834960938
+    },
+    {
+      "epoch": 3,
+      "train_loss": 0.5423974249592465,
+      "val_mae": 4.858393669128418,
+      "val_rmse": 12.051260948181152,
+      "val_mape_nonzero": 146.14024353027344
+    },
+    {
+      "epoch": 4,
+      "train_loss": 0.540999318738349,
+      "val_mae": 4.862122058868408,
+      "val_rmse": 12.044901847839355,
+      "val_mape_nonzero": 145.95489501953125
+    },
+    {
+      "epoch": 5,
+      "train_loss": 0.5400998113431724,
+      "val_mae": 4.868405818939209,
+      "val_rmse": 12.006701469421387,
+      "val_mape_nonzero": 151.70079040527344
+    },
+    {
+      "epoch": 6,
+      "train_loss": 0.5393087695296012,
+      "val_mae": 4.8580217361450195,
+      "val_rmse": 12.040566444396973,
+      "val_mape_nonzero": 147.87477111816406
+    },
+    {
+      "epoch": 7,
+      "train_loss": 0.5386778642011766,
+      "val_mae": 4.861898422241211,
+      "val_rmse": 12.023189544677734,
+      "val_mape_nonzero": 151.65155029296875
+    },
+    {
+      "epoch": 8,
+      "train_loss": 0.538238608064258,
+      "val_mae": 4.865455150604248,
+      "val_rmse": 12.028461456298828,
+      "val_mape_nonzero": 150.00294494628906
+    },
+    {
+      "epoch": 9,
+      "train_loss": 0.5377731207311739,
+      "val_mae": 4.861734867095947,
+      "val_rmse": 12.018938064575195,
+      "val_mape_nonzero": 151.8391876220703
+    },
+    {
+      "epoch": 10,
+      "train_loss": 0.5374066367130617,
+      "val_mae": 4.862898826599121,
+      "val_rmse": 12.01498794555664,
+      "val_mape_nonzero": 150.13287353515625
+    }
+  ],
+  "model_output": "models\\final\\centralized_final.pt"
+}

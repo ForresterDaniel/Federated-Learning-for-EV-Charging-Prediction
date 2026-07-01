@@ -1,0 +1,66 @@
+{
+  "mae": 4.686791896820068,
+  "rmse": 11.950912475585938,
+  "mape_nonzero": 153.19512939453125,
+  "model": "fedavg_tcn_regressor",
+  "device": "cuda",
+  "clients": 50,
+  "train_sequences": 173000,
+  "val_sequences": 24250,
+  "test_sequences": 49000,
+  "train_end": "2025-02-21 23:00:00",
+  "test_start": "2025-06-25 23:00:00",
+  "features": [
+    "energy_kwh",
+    "lag_1h",
+    "lag_24h",
+    "lag_168h",
+    "rolling_24h_mean",
+    "rolling_168h_mean",
+    "rolling_24h_max",
+    "rolling_168h_max",
+    "trend_1h_vs_24h",
+    "hour_sin",
+    "hour_cos",
+    "dow_sin",
+    "dow_cos",
+    "month_sin",
+    "month_cos"
+  ],
+  "feature_count": 15,
+  "window": 72,
+  "rounds": 3,
+  "best_round": 3,
+  "best_val_mae": 5.500434398651123,
+  "communication_mb": 31.0668,
+  "selected_communication_mb": 31.0668,
+  "local_epochs": 1,
+  "channels": 32,
+  "levels": 4,
+  "loss": "smoothl1",
+  "target_transform": "log1p",
+  "seed": 42,
+  "history": [
+    {
+      "round": 1,
+      "communication_mb": 10.3556,
+      "val_mae": 5.541234016418457,
+      "val_rmse": 13.335253715515137,
+      "val_mape_nonzero": 107.85846710205078
+    },
+    {
+      "round": 2,
+      "communication_mb": 20.7112,
+      "val_mae": 5.547170162200928,
+      "val_rmse": 13.144014358520508,
+      "val_mape_nonzero": 115.47480773925781
+    },
+    {
+      "round": 3,
+      "communication_mb": 31.0668,
+      "val_mae": 5.500434398651123,
+      "val_rmse": 12.947569847106934,
+      "val_mape_nonzero": 121.32951354980469
+    }
+  ]
+}

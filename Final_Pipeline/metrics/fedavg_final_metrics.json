@@ -1,0 +1,98 @@
+{
+  "mae": 4.144530773162842,
+  "rmse": 11.631583213806152,
+  "mape_nonzero": 104.67338562011719,
+  "model": "fedavg_mlp",
+  "device": "cuda",
+  "clients": 100,
+  "client_split": "non_iid",
+  "train_rows": 2083100,
+  "val_rows": 297600,
+  "test_rows": 595100,
+  "train_end": "2025-02-21 23:00:00",
+  "test_start": "2025-06-25 23:00:00",
+  "rounds": 10,
+  "best_round": 1,
+  "best_val_mae": 4.870290756225586,
+  "local_epochs": 1,
+  "communication_mb": 25.096,
+  "target_transform": "log1p",
+  "seed": 42,
+  "loss": "smoothl1",
+  "client_stats": true,
+  "feature_count": 15,
+  "history": [
+    {
+      "round": 1,
+      "communication_mb": 2.5096,
+      "val_mae": 4.870290756225586,
+      "val_rmse": 12.657208442687988,
+      "val_mape_nonzero": 109.44239807128906
+    },
+    {
+      "round": 2,
+      "communication_mb": 5.0192,
+      "val_mae": 4.934259414672852,
+      "val_rmse": 12.601938247680664,
+      "val_mape_nonzero": 118.79547882080078
+    },
+    {
+      "round": 3,
+      "communication_mb": 7.5288,
+      "val_mae": 4.968404293060303,
+      "val_rmse": 12.547646522521973,
+      "val_mape_nonzero": 127.4306640625
+    },
+    {
+      "round": 4,
+      "communication_mb": 10.0384,
+      "val_mae": 4.981472492218018,
+      "val_rmse": 12.492631912231445,
+      "val_mape_nonzero": 135.26165771484375
+    },
+    {
+      "round": 5,
+      "communication_mb": 12.548,
+      "val_mae": 4.983710765838623,
+      "val_rmse": 12.436188697814941,
+      "val_mape_nonzero": 142.60923767089844
+    },
+    {
+      "round": 6,
+      "communication_mb": 15.0576,
+      "val_mae": 4.984713554382324,
+      "val_rmse": 12.382421493530273,
+      "val_mape_nonzero": 149.01480102539062
+    },
+    {
+      "round": 7,
+      "communication_mb": 17.5672,
+      "val_mae": 4.985408306121826,
+      "val_rmse": 12.337178230285645,
+      "val_mape_nonzero": 153.8602294921875
+    },
+    {
+      "round": 8,
+      "communication_mb": 20.0768,
+      "val_mae": 4.980309009552002,
+      "val_rmse": 12.303812980651855,
+      "val_mape_nonzero": 156.68077087402344
+    },
+    {
+      "round": 9,
+      "communication_mb": 22.5864,
+      "val_mae": 4.974915981292725,
+      "val_rmse": 12.275091171264648,
+      "val_mape_nonzero": 158.7776336669922
+    },
+    {
+      "round": 10,
+      "communication_mb": 25.096,
+      "val_mae": 4.966386318206787,
+      "val_rmse": 12.253119468688965,
+      "val_mape_nonzero": 159.81101989746094
+    }
+  ],
+  "selected_communication_mb": 2.5096,
+  "model_output": "models\\final\\fedavg_final.pt"
+}

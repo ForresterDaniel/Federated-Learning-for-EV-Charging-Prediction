@@ -1,0 +1,289 @@
+\documentclass[acmsmall, nonacm]{acmart}
+
+\settopmatter{printacmref=false}
+\renewcommand\footnotetextcopyrightpermission[1]{}
+
+\usepackage[utf8]{inputenc}
+\usepackage[T1]{fontenc}
+\usepackage{booktabs}
+\usepackage{graphicx}
+\usepackage{multirow}
+\usepackage{amsmath}
+\usepackage{url}
+\usepackage{natbib}
+\usepackage{tikz}
+\usepackage{subcaption}
+
+\graphicspath{{figures/}}
+
+\begin{document}
+
+\begin{titlepage}
+\raggedright
+
+\includegraphics[width=0.4\textwidth]{Newcastle-University-Logo.png}
+
+\begin{tikzpicture}[overlay, remember picture]
+\node[
+    anchor=south west,
+    xshift=-0.2cm,
+    yshift=-0.2cm
+] at (current page.south west)
+{\includegraphics[width=1.8\textwidth, height=9cm]{background.png}};
+\end{tikzpicture}
+
+\vspace{1cm}
+
+{\Huge Collaborative Without Sharing: Federated Learning for Multi-Station EV Charging Demand Prediction}
+
+\vspace{0.1cm}
+\rule[0.3cm]{\textwidth}{1pt}
+
+\vspace{2cm}
+
+{\LARGE Daniel Forrester}
+
+\vspace{4cm}
+
+\normalsize
+Master Dissertation\\
+Data Science MSc\\
+School of Computing\\
+Newcastle University\\
+Academic year 2025--2026
+
+\end{titlepage}
+
+\title{Collaborative Without Sharing: Federated Learning for Multi-Station EV Charging Demand Prediction}
+
+\author{Daniel Forrester}
+\affiliation{%
+  \institution{School of Computing, Newcastle University}
+  \country{United Kingdom}
+}
+
+\author{Sanchari Deb}
+\affiliation{%
+  \institution{School of Engineering, Newcastle University}
+  \country{United Kingdom}
+}
+
+\author{Alaa Alahmadi}
+\affiliation{%
+  \institution{Newcastle University}
+  \country{United Kingdom}
+}
+
+\begin{abstract}
+Public electric vehicle charging networks produce large volumes of operational data that can support demand forecasting, but centralising all raw charging-session data raises practical concerns around privacy, governance, and scalability. This dissertation investigates whether federated learning can support next-hour EV charging demand prediction across multiple charging stations while keeping raw station data local. Public ChargePlace Scotland session data were normalised into station-level hourly time series and used to simulate 100 federated clients. A single-stage multilayer perceptron trained with FedProx was first compared against a centralised baseline. Diagnostic analysis then showed that the sparse nature of charging demand caused the federated regressor to underpredict active charging events. To address this, two-stage models were developed that separate active-event classification from positive-demand regression. A personalised two-stage approach, using local positive-demand regressors, was further evaluated to handle non-IID station behaviour. Finally, a boosted active-event classifier was tested as an upper-bound event-detection model. The best headline forecasting result achieved 3.992 kWh overall MAE, while the active-tuned boosted two-stage model reduced active-hour MAE to 11.996 kWh. The results show that federated learning is effective for overall sparse demand forecasting, but reliable active-event prediction requires methods that explicitly model sparsity and client heterogeneity.
+\end{abstract}
+
+\maketitle
+
+\section{Introduction}
+
+The growth of electric vehicle (EV) adoption places increasing pressure on public charging infrastructure. Charge-point operators and local authorities need to understand when and where charging demand is likely to occur so that they can plan capacity, schedule maintenance, and manage grid impacts. Forecasting EV charging demand is therefore a practical data science problem, especially for public networks where utilisation can vary strongly between locations and times.
+
+This project studies next-hour demand prediction using public data from ChargePlace Scotland, a national public charging network. The dataset contains historical charging sessions, including charge point identifiers, timestamps, delivered energy, session durations, and connector information. Although these records are publicly released, the underlying behaviour is still sensitive in principle: repeated charging sessions can reflect mobility routines and local charging habits. This motivates a privacy-preserving modelling approach where stations can collaborate without sending raw session data to one central location.
+
+Federated learning (FL) provides one such approach. In FL, clients train local models on their own data and share model updates rather than raw records. A central server aggregates these updates to form a global model \citep{mcmahan2017communication}. This is attractive for EV charging because each station or operator can be treated as a client. However, public charging stations are highly heterogeneous. Some sites are transport hubs or car parks with frequent demand, while others are sparse or seasonal. This non-identically distributed (non-IID) behaviour is a known challenge for FL \citep{li2020fedprox,kairouz2021advances,zhu2021noniid}.
+
+The aim of this dissertation is to investigate whether federated learning can produce useful hourly EV charging demand forecasts across multiple charge points without requiring raw station-level data to be shared centrally. The work addresses three research questions:
+
+\begin{enumerate}
+    \item How close can a federated model get to a centralised model for next-hour charging demand forecasting?
+    \item How does sparsity in station-hour demand affect model behaviour, particularly for active charging periods?
+    \item Can two-stage and personalised modelling improve active-event prediction under non-IID charging behaviour?
+\end{enumerate}
+
+The contribution is an end-to-end simulated FL pipeline for EV charging demand prediction, a diagnostic evaluation of sparse active-event underprediction, and a comparison of single-stage, two-stage, personalised, and boosted-classifier methods.
+
+\section{Literature Review}
+
+EV charging demand forecasting sits between short-term load forecasting, transport modelling, and sparse demand prediction. Unlike household electricity forecasting, public charge-point demand is driven by mobility behaviour, dwell time, charger location, local amenities, network availability, and day-of-week patterns. This makes the task more irregular than many aggregate load-forecasting problems. Recent EV charging studies have therefore considered both temporal horizons and spatial aggregation. Comparative work on EV charging load forecasting has tested statistical, machine learning, and deep learning methods across minute-level, hourly, and daily horizons, showing that performance depends strongly on the forecasting scale and the degree of aggregation \citep{kyriakopoulos2025charging}. This is important for the present dissertation because the task is deliberately local: each charge point is treated as a client, so the model cannot rely on the smoothing effect that appears when many chargers are aggregated into a city-level series.
+
+Other EV charging work emphasises the value of richer temporal and contextual features. Multivariate time-series modelling with attention-based LSTMs has used factors such as weather, day of week, month, and holidays to improve charging-station demand forecasts \citep{sanami2025demand}. This supports the use of calendar and temporal features, although the current project avoids relying heavily on weather because the selected stations are from a relatively coherent regional network. Station-level usage has also been studied from a planning perspective, with machine learning used to predict station usage from the physical configuration of charging networks \citep{ramachandran2018predicting}. This shows that demand is shaped by station placement and surrounding network structure rather than time series history alone. These studies justify the inclusion of lagged demand, session-count history, calendar indicators, and client-level statistics in this project.
+
+Spatio-temporal modelling is especially relevant because charging stations are not independent in a practical sense: nearby stations can serve overlapping users, and some sites are consistently busier than others. Recent work on Scottish EV charging demand focuses on spatial dependence, temporal dynamics, and uncertainty \citep{bouaachra2026spatiotemporal}. This motivates the use of ChargePlace Scotland data and highlights a limitation of the present study: the simulated federated setup preserves station-level data separation, but it does not explicitly model geographic relationships between clients. This leaves spatially aware federated models as a strong future direction.
+
+Traditional centralised learning assumes that all training data can be pooled. This is convenient for model development but can be unsuitable when data are sensitive, commercially controlled, or distributed across different organisations. Federated learning was introduced as a way to train shared models from decentralised data while keeping raw data local \citep{mcmahan2017communication}. FedAvg reduces communication by allowing clients to perform local optimisation before sending model weights to a server for weighted aggregation. In energy forecasting, privacy-preserving FL has already been explored for residential short-term load forecasting, including combinations with secure aggregation and differential privacy \citep{delgado2021privacy}. Although residential smart-meter data differ from public EV charging data, both settings involve sensitive behavioural traces and distributed data ownership.
+
+A central problem for FL is that clients are rarely independent and identically distributed. Statistical heterogeneity is widely described as one of the main open challenges in FL \citep{kairouz2021advances}, and non-IID client data can reduce accuracy and slow convergence \citep{zhu2021noniid}. EV charging networks naturally create this problem: a motorway rapid charger, an urban car park, and a rarely used rural charger may have very different target distributions. FedProx was proposed to improve FL stability under heterogeneous client data by adding a proximal term that limits local drift from the global model \citep{li2020fedprox}. This makes FedProx a suitable baseline for the present project because each charge point has its own usage pattern and data volume.
+
+Personalised federated learning is another response to non-IID data. Instead of forcing one global model to fit all clients equally well, personalised FL aims to combine shared learning with client-specific adaptation. Attentive message passing has been proposed so that similar clients collaborate more strongly, reflecting a broader idea that not every client should contribute equally to every other client \citep{huang2020fedamp}. This is directly relevant to EV charging: busy city-centre chargers may benefit from each other, while sparse rural chargers may require different local behaviour. The personalised stage used in this dissertation is simpler than FedAMP, but it follows the same motivation by using shared event detection while allowing positive-demand regressors to remain client-specific.
+
+The final methodological issue is sparsity. Station-hour EV demand contains many true zeroes because most charge points are inactive for much of the day. In this setting, a model can obtain a good overall MAE by predicting near-zero demand, while performing poorly during the minority of active charging hours. This resembles intermittent demand forecasting, where demand occurs irregularly and conventional average-error optimisation can be misleading. Croston-style intermittent demand methods were developed for such settings \citep{croston1972forecasting}, and later corrections showed that directly modelling sparse demand requires care \citep{syntetos2005accuracy}. More generally, hurdle and zero-inflated models separate the probability of a non-zero outcome from the distribution of positive outcomes \citep{cragg1971some,lambert1992zero}. This literature provides the statistical justification for the two-stage formulation used here: first predict whether the next hour is active, then predict demand conditional on activity.
+
+Taken together, the literature suggests three expectations. First, EV charging demand should be evaluated at the same spatial and temporal scale at which forecasts will be used. Second, a federated model should be tested under realistic client heterogeneity rather than only under IID random splits. Third, sparse charging demand should not be evaluated only by headline regression error; active-event metrics are needed to reveal whether a model is actually useful when charging occurs. These points shape the design of the experiments and the interpretation of the final results.
+
+\section{Methodology}
+
+\subsection{Data Processing}
+
+The raw data were downloaded from the ChargePlace Scotland monthly charge point performance website \citep{chargeplacescotland2026}. The downloaded files covered multiple months and included a mixture of CSV and Excel formats. A normalisation script converted the session files into a common schema containing source file, site name, charge point identifier, connector type, connector ID, energy delivered, duration, and start time. Obvious energy outliers above 500 kWh were removed.
+
+The cleaned session events were aggregated into hourly station-level demand. Each charge point was treated as a client, and the top 100 clients by activity were selected for the main experiments. The supervised target was next-hour energy demand:
+
+\begin{equation}
+    y_{i,t} = \text{energy}_{i,t+1},
+\end{equation}
+
+where $i$ is the client and $t$ is the current hourly time bucket. Missing station-hour combinations were filled with zero demand to preserve the sparse forecasting structure.
+
+The feature set included current demand, lagged demand at 1, 24, and 168 hours, rolling 24-hour and 168-hour demand statistics, cyclical hour/day/month encodings, session-count lags, active-event lag flags, rolling active rates, and client-level training statistics. Additional calendar and station-context features were evaluated, but full static context features did not consistently improve federated performance.
+
+\subsection{Single-Stage Forecasting}
+
+The first model was a single-stage multilayer perceptron (MLP) that directly predicts next-hour kWh demand. The same architecture was used for centralised and federated training to keep the comparison fair. The target was transformed using $\log(1+y)$ and predictions were inverse transformed before evaluation. The model used SmoothL1 loss because it was more stable than raw MSE for sparse and heavy-tailed demand.
+
+Federated learning was simulated with 100 clients. In each communication round, every client trained locally and sent model updates to the server, rather than sharing raw session records. FedProx was selected as the main federated optimiser because it extends the FedAvg aggregation framework with a proximal regularisation term designed for heterogeneous client data. This preserves the same model-update aggregation structure as FedAvg while improving stability under non-IID station behaviour. FedProx was used with a proximal coefficient of 0.001:
+
+\begin{equation}
+    \min_w f_i(w) + \frac{\mu}{2}\|w - w^{(t)}\|^2,
+\end{equation}
+
+where $f_i(w)$ is the local objective for client $i$, $w^{(t)}$ is the current global model, and $\mu$ is the proximal strength.
+
+\subsection{Two-Stage Forecasting}
+
+Diagnostic plots showed that the single-stage model often predicted near-zero demand, especially in the federated setting. This occurred because most station-hour rows had no charging. To address this, the task was reformulated as a two-stage problem:
+
+\begin{align}
+    z_{i,t} &= \mathbb{1}(y_{i,t} > 0),\\
+    \hat{y}_{i,t} &= P(z_{i,t}=1)\cdot \widehat{E}(y_{i,t}\mid z_{i,t}=1).
+\end{align}
+
+Stage 1 predicts whether charging occurs in the next hour. Stage 2 predicts the energy demand conditional on an active charging hour. This is similar to a hurdle or zero-inflated formulation and is better aligned with sparse demand.
+
+Three variants were evaluated. First, a standard two-stage centralised model used an MLP classifier and a positive-only MLP regressor. Second, a two-stage FedProx model trained both stages through federated averaging. Third, a personalised two-stage model used a federated active-event classifier but trained one positive-demand regressor per client. This allowed local charging behaviour to be modelled without averaging all positive-demand regressors into one global model.
+
+\subsection{Boosted Active-Event Classifier}
+
+Because event detection was identified as the main bottleneck, a gradient-boosted active-event classifier was also evaluated using histogram-based gradient boosting \citep{friedman2001greedy}. This model used the active-event features and client statistics. It is treated as an upper-bound comparator rather than a fully federated result, because the classifier is centralised. The boosted classifier was combined with the personalised local positive-demand regressors to test whether stronger event detection improves the overall pipeline.
+
+\subsection{Evaluation}
+
+Models were evaluated using a chronological split: 70\% training, 10\% validation, and 20\% testing. The main regression metrics were mean absolute error (MAE), root mean squared error (RMSE), and MAPE over non-zero targets. Because of sparsity, active-hour MAE and active-hour mean prediction were also reported. For classifiers, ROC-AUC, PR-AUC, precision, recall, and F1 were used. Communication cost was estimated from the number of model parameters transmitted per federated round.
+
+\section{Evaluation and Results}
+
+\subsection{Client Heterogeneity}
+
+The top-100 clients still showed substantial heterogeneity. Some clients had high mean hourly demand, while others had many zero-demand hours. Figure~\ref{fig:sparsity} shows that zero-demand share and mean demand vary strongly across clients. This supports the use of a non-IID federated evaluation rather than an IID random split.
+
+\begin{figure}[t]
+    \centering
+    \includegraphics[width=0.75\textwidth]{10_client_sparsity_vs_mean_energy.png}
+    \caption{Client sparsity and demand heterogeneity across the top-100 charge-point clients.}
+    \label{fig:sparsity}
+\end{figure}
+
+\subsection{Final Model Comparison}
+
+Table~\ref{tab:finalresults} summarises the final model results. The single-stage FedProx model achieved 4.144 kWh overall MAE, but its active-hour mean prediction was only 0.190 kWh despite the true active-hour mean being approximately 24.55 kWh. This confirms that the model performed well on the many zero-demand rows but underpredicted real charging events.
+
+The single-stage FedProx model required approximately 2.36 MB of model-update communication per round for 100 clients, reaching 23.56 MB after 10 rounds. This is small compared with transferring the full raw session dataset and shows the practical communication advantage of sending model updates rather than centralising all station-level records.
+
+\begin{table}[t]
+    \centering
+    \caption{Final model comparison on the test set.}
+    \label{tab:finalresults}
+    \small
+    \begin{tabular}{lrrrrrr}
+    \toprule
+    Method & MAE & RMSE & Active MAE & Active Pred. & PR-AUC & F1 \\
+    \midrule
+    FedProx single-stage & 4.144 & 11.632 & 24.360 & 0.190 & -- & -- \\
+    Personalised thresholded & 4.016 & 11.647 & 24.334 & 0.449 & 0.425 & 0.458 \\
+    Boosted expected & 6.815 & 10.582 & 14.685 & 12.486 & 0.455 & 0.494 \\
+    Boosted thresholded & \textbf{3.992} & 11.545 & 23.985 & 0.968 & 0.455 & 0.494 \\
+    Boosted active-tuned & 13.958 & 17.592 & \textbf{11.996} & 22.200 & 0.455 & 0.494 \\
+    \bottomrule
+    \end{tabular}
+\end{table}
+
+The best headline MAE was achieved by the boosted thresholded model at 3.992 kWh. However, this result still predicted active charging conservatively. The boosted expected-value model had worse overall MAE, but reduced active-hour MAE to 14.685 kWh and predicted a more realistic active-hour mean of 12.486 kWh. The boosted active-tuned model gave the best active-hour MAE at 11.996 kWh and predicted 22.200 kWh during active hours, close to the true active mean, but its overall MAE was poor because it created many false positives on zero-demand rows.
+
+\subsection{Overall Error Versus Active-Event Accuracy}
+
+Figure~\ref{fig:overallactive} shows the central trade-off. Methods optimised for overall MAE tend to suppress active charging predictions, while methods tuned for active events increase false positives. This is the main empirical finding of the dissertation: sparse EV demand cannot be judged by a single headline error metric.
+
+\begin{figure}[t]
+    \centering
+    \includegraphics[width=0.88\textwidth]{08_overall_vs_active_tradeoff.png}
+    \caption{Trade-off between overall MAE and active-hour MAE. Lower values are better on both axes.}
+    \label{fig:overallactive}
+\end{figure}
+
+The difference between headline and active-event performance is also visible in Figure~\ref{fig:activepred}. The single-stage FedProx model predicts almost no active demand, while the active-tuned boosted model predicts active-hour demand much more realistically. The expected-value model lies between these extremes.
+
+\begin{figure}[t]
+    \centering
+    \includegraphics[width=0.82\textwidth]{06_predicted_vs_actual_active_mean.png}
+    \caption{Predicted versus actual mean demand during active charging hours.}
+    \label{fig:activepred}
+\end{figure}
+
+\subsection{Learning Process}
+
+The learning curves show that both parts of the final methodology learned useful signal. Figure~\ref{fig:boostedlearning} shows that the boosted classifier improved as boosting iterations increased, with validation PR-AUC rising from 0.427 at 10 iterations to 0.447 at 160 iterations. Figure~\ref{fig:locallearning} shows that personalised local positive-demand regressors improved substantially with more local epochs, reducing validation active-hour MAE from 24.34 kWh after one epoch to 11.79 kWh after 50 epochs.
+
+\begin{figure}[t]
+    \centering
+    \includegraphics[width=0.78\textwidth]{13_boosted_classifier_learning.png}
+    \caption{Boosted active-event classifier learning curve.}
+    \label{fig:boostedlearning}
+\end{figure}
+
+\begin{figure}[t]
+    \centering
+    \includegraphics[width=0.78\textwidth]{14_local_regressor_learning.png}
+    \caption{Personalised local positive-demand regressor learning curve.}
+    \label{fig:locallearning}
+\end{figure}
+
+\subsection{Discussion}
+
+The results answer the research questions as follows. First, federated learning can approach centralised performance for overall sparse hourly demand: the single-stage FedProx model achieved low overall MAE with limited communication. Second, this headline result hides a major limitation: the model underpredicts active charging events because zero-demand rows dominate the objective. Third, two-stage and personalised modelling improve the diagnosis and, in some configurations, improve active-event prediction. The best active-hour predictions came from personalised local regressors combined with a stronger classifier, showing that client-specific positive-demand modelling is important for non-IID charging stations.
+
+The boosted classifier result should be interpreted carefully. It is not a fully federated classifier, so it is best treated as an upper-bound comparator. Nevertheless, it demonstrates that improving event detection is the most promising route for future federated work. A fully federated gradient-boosted classifier, clustered FL approach, or personalised FL classifier could potentially retain privacy benefits while improving event detection.
+
+\section{Conclusion}
+
+This dissertation developed and evaluated a federated learning framework for multi-station EV charging demand prediction using public ChargePlace Scotland data. A single-stage FedProx model provided a strong privacy-preserving baseline for overall sparse hourly demand forecasting. However, detailed diagnostics showed that it mainly performed well by predicting low demand and therefore underpredicted active charging events.
+
+To address this, the project introduced two-stage and personalised methods that separate active-event detection from positive-demand regression. The personalised local regressors substantially improved active-demand modelling, and the boosted classifier experiment showed that stronger event detection improves the overall methodology. The final results demonstrate a clear trade-off: thresholded models achieve the best overall MAE, while active-tuned models produce more realistic charging-event predictions at the cost of more false positives.
+
+The main conclusion is that federated learning is feasible for privacy-preserving EV charging demand forecasting, but sparse and non-IID station behaviour requires more than a single global regressor. Future work should focus on federated event classifiers, clustered or personalised FL, spatially aware FL, and uncertainty-aware forecasts so that public charging networks can receive both accurate aggregate forecasts and reliable warnings of active charging demand.
+
+\begin{acks}
+I would like to thank my supervisors, Sanchari Deb and Alaa Alahmadi, for guidance throughout the project.
+\end{acks}
+
+\bibliographystyle{abbrv}
+\bibliography{references}
+
+\clearpage
+\appendix
+
+\section{Additional Figures}
+
+\begin{figure}[h]
+    \centering
+    \includegraphics[width=0.78\textwidth]{11_federated_classifier_learning.png}
+    \caption{Federated active-event classifier learning over communication rounds.}
+\end{figure}
+
+\begin{figure}[h]
+    \centering
+    \includegraphics[width=0.78\textwidth]{12_classifier_pr_auc_vs_communication.png}
+    \caption{Validation PR-AUC versus communication cost for the federated classifier.}
+\end{figure}
+
+\begin{figure}[h]
+    \centering
+    \includegraphics[width=0.78\textwidth]{07_classifier_quality.png}
+    \caption{Classifier quality comparison for active-event prediction.}
+\end{figure}
+
+\end{document}

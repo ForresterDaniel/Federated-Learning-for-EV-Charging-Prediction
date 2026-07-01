@@ -1,0 +1,50 @@
+https://eur03.safelinks.protection.outlook.com/?url=https%3A%2F%2Fchargeplacescotland.org%2Fmonthly-charge-point-performance%2F&data=05%7C02%7CD.Forrester1%40newcastle.ac.uk%7C466c4b307a4647c3e36908de8a5213d4%7C9c5012c9b61644c2a91766814fbe3e87%7C1%7C0%7C639100282980278089%7CUnknown%7CTWFpbGZsb3d8eyJFbXB0eU1hcGkiOnRydWUsIlYiOiIwLjAuMDAwMCIsIlAiOiJXaW4zMiIsIkFOIjoiTWFpbCIsIldUIjoyfQ%3D%3D%7C0%7C%7C%7C&sdata=KoaihymQKDzitGgiQjngAI454bgVFzy7fEmabWD366I%3D&reserved=0
+
+85.Collaborative Without Sharing: A Federated Learning Framework for
+Multi-Station EV Charging Prediction
+Supervisor(s): Sanchari Deb, School of Engineering, Newcastle University
+Keywords: EV, Charging, Federated Learning, Prediction
+
+Short Description: This project proposes the development of a federated learning framework for
+EV charging demand prediction, enabling multiple charging stations to collaboratively train
+forecasting models without sharing raw data. As EV infrastructure expands within smart cities,
+charging session data may contain sensitive information about user behavior and mobility
+patterns. Traditional centralized machine learning approaches require aggregating all data in
+one location, raising privacy, governance, and scalability concerns. To address this, the project
+will simulate a multi-station environment in which each charging station trains a local demand
+forecasting model using its own historical session data (e.g., energy consumption, timestamps,
+duration). Model updates not raw data will be transmitted to a central server and aggregated
+using Federated Averaging (FedAvg) to produce a global model. The federated model’s
+performance will be compared with a fully centralized approach in terms of forecasting accuracy,
+convergence behavior, and communication efficiency. The study will further investigate the
+impact of data heterogeneity (non-IID distributions) across stations and analyze the trade-offs
+between privacy preservation, model performance, and communication cost. The outcome will
+provide insights into the feasibility of deploying privacy-preserving, distributed AI systems for
+smart EV charging networks.
+
+Requirements:
+This project requires a strong foundation in data science and machine learning, particularly in
+supervised learning and time-series forecasting. The following skills and knowledge are
+expected:
+· Programming: Proficiency in Python (NumPy, Pandas, Scikit-learn, PyTorch or TensorFlow).
+· Machine Learning: Understanding of regression models, neural networks, and model
+evaluation metrics (MAE, RMSE, MAPE).
+· Time-Series Analysis: Knowledge of forecasting techniques and temporal feature engineering.
+· Distributed Learning Concepts: Basic understanding of federated learning principles (e.g.,
+Federated Averaging, local vs global updates).
+· Statistics: Ability to analyze model performance and conduct comparative experiments.
+· Data Handling: Experience with data preprocessing, feature engineering, and experimental
+design.
+
+Anticipated outcomes:
+The project is expected to produce the following outcomes:
+· Federated Learning Framework: A functional implementation of a simulated federated learning
+system for EV charging demand forecasting across multiple virtual stations.
+· Performance Comparison: A systematic evaluation of federated versus centralized models
+using forecasting metrics (e.g., MAE, RMSE) and convergence analysis.
+· Communication Analysis: Quantitative assessment of communication efficiency, including
+training rounds and model update costs.
+· Impact Assessment: Critical discussion of the trade-offs between model accuracy, scalability,
+and privacy in smart EV charging networks.
+· Reproducible Deliverables: Documented codebase, experimental results, and a
+comprehensive dissertation report.
